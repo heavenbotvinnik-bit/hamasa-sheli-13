@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המסע שלי לגיל 13</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="מחברת דיגיטלית: 13 תחנות בדרך לבר המצווה">
+<meta name="theme-color" content="#1f5f6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="המסע שלי">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-row">
+    <button class="icon-btn" id="mapBtn" type="button" aria-label="מפת המסע">🗺️<span>מפה</span></button>
+    <div class="topbar-title">
+      <strong>המסע שלי לגיל 13</strong>
+      <span id="progressText" class="progress-text"></span>
+    </div>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="תפריט" aria-haspopup="dialog">☰<span>תפריט</span></button>
+  </div>
+  <nav class="progress" id="progress" aria-label="התקדמות 13 התחנות"></nav>
+  <div class="saved" id="saved" aria-live="polite"></div>
+</header>
+
+<div class="install-tip" id="installTip" hidden>
+  <p><strong>טיפ לפני שמתחילים:</strong> כדאי להוסיף את המחברת למסך הבית עכשיו, לפתוח אותה מהאייקון, ורק שם להקליד את הקוד ולהתחיל לכתוב.</p>
+  <div class="tip-actions">
+    <button type="button" class="btn small" id="tipHow">איך מוסיפים?</button>
+    <button type="button" class="btn small ghost" id="tipClose">הבנתי</button>
+  </div>
+</div>
+
+<section class="gate" id="gate" hidden>
+  <div class="banner cover">
+    <div class="line"><h1>המסע שלי לגיל</h1></div>
+    <div class="big13">13</div>
+    <div class="sub">13 תחנות בדרך לבר המצווה</div>
+  </div>
+  <form class="card" id="gateForm" hidden autocomplete="off" novalidate>
+    <p class="gate-for">המחברת של</p>
+    <p class="gate-name" id="gateName"></p>
+    <label for="gateCode" class="gate-label">הקוד האישי (12 ספרות)</label>
+    <input id="gateCode" class="code-input gate-code" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="____-____-____">
+    <div class="err" id="gateErr" role="alert"></div>
+    <button type="button" class="btn warm" id="gateBtn">פתיחת המחברת</button>
+    <p class="muted">את הקוד מקבלים יחד עם המחברת. אחרי שפותחים פעם אחת, המחברת נפתחת לבד במכשיר הזה.</p>
+  </form>
+  <div class="card" id="gateMsg" hidden><h2 style="color:var(--teal-d);font-size:1.3rem;margin-bottom:8px"></h2><p></p></div>
+  <div class="card" id="gateNoLink" hidden>
+    <h2 style="color:var(--teal-d);font-size:1.3rem;margin-bottom:8px">פותחים מהקישור האישי</h2>
+    <p>כדי לפתוח את המחברת צריך את הקישור האישי שקיבלתם. אפשר ללחוץ עליו בהודעה, או להעתיק ולהדביק אותו כאן:</p>
+    <input id="gateLink" class="line-input" type="url" dir="ltr" placeholder="https://..." aria-label="הקישור האישי">
+    <div class="err" id="gateLinkErr" role="alert"></div>
+    <button type="button" class="btn" id="gateLinkBtn">המשך</button>
+  </div>
+</section>
+
+<main id="book"></main>
+<div class="print-mark" id="printMark" aria-hidden="true"></div>
+
+<nav class="pager" id="pager">
+  <button type="button" class="btn ghost" id="prevBtn"></button>
+  <button type="button" class="btn" id="nextBtn"></button>
+</nav>
+
+<div class="sheet-backdrop" id="menu" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet-head">
+      <h2 id="menuTitle">תפריט</h2>
+      <button type="button" class="icon-btn" data-close aria-label="סגירה">✕</button>
+    </div>
+    <div class="menu-group">
+      <h3>שמירה והעברה</h3>
+      <button type="button" class="menu-item" id="backupBtn"><span>💾</span><span><b>שמירת גיבוי לקובץ</b><small>קובץ אחד עם כל מה שכתבת. אפשר לשמור אותו או לשלוח אותו לעצמך.</small></span></button>
+      <button type="button" class="menu-item" id="restoreBtn"><span>📂</span><span><b>טעינת גיבוי</b><small>במכשיר חדש: פותחים את הקישור האישי, מקלידים את הקוד, ואז טוענים כאן את קובץ הגיבוי.</small></span></button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+      <p class="muted" id="lastBackup"></p>
+    </div>
+    <div class="menu-group">
+      <h3>הדפסה</h3>
+      <button type="button" class="menu-item" id="printBtn"><span>🖨️</span><span><b>הדפסה או שמירה כ-PDF</b><small>כל המחברת, עם כל מה שנכתב בה.</small></span></button>
+    </div>
+    <div class="menu-group">
+      <h3>עזרה</h3>
+      <button type="button" class="menu-item" id="installBtn"><span>📱</span><span><b>הוספה למסך הבית</b><small>כך המחברת נפתחת כמו אפליקציה, גם בלי אינטרנט.</small></span></button>
+      <button type="button" class="menu-item" id="aboutBtn"><span>💡</span><span><b>איך המחברת עובדת?</b></span></button>
+    </div>
+    <div class="menu-group">
+      <h3>כל העמודים</h3>
+      <div class="toc" id="toc"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="dialog" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle"></h2>
+    <div id="dialogBody"></div>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </div>
+</div>
+
+<script src="product.js"></script>
+<script src="vendor/argon2.min.js"></script>
+<script src="lock.js"></script>
+<script src="book.enc.js"></script>
+<script src="revoked.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
