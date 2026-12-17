@@ -25,7 +25,7 @@
 
   /* Argon2id parameters: 64 MiB / 3 passes (about 1-2 seconds on a phone). */
   var KID_KDF = { m: 65536, t: 3, p: 1 };
-  var CODE_LEN = 12;
+  var CODE_LEN = 4;          // new codes: 4 digits (owner's choice). Older links carry their own length (12).
 
   function argon(secret, salt, prm) {
     if (!window.hashwasm || !window.hashwasm.argon2id) return Promise.reject(new Error('argon2 missing'));

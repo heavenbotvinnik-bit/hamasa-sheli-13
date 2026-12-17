@@ -683,8 +683,12 @@
       return;
     }
     nameEl.textContent = ticket.n || 'מחברת אישית';
+    var codeLen = ticket.cl || 12; // links issued before the change have 12-digit codes
+    code.maxLength = codeLen + Math.floor((codeLen - 1) / 4);
+    code.placeholder = codeLen === 4 ? '____' : '____-____-____';
+    var lbl = document.querySelector('label[for="gateCode"]'); if (lbl) lbl.textContent = 'הקוד האישי (' + codeLen + ' ספרות)';
     code.addEventListener('input', function () {
-      var d = MasaLock.normCode(code.value).slice(0, MasaLock.CODE_LEN), f = MasaLock.fmtCode(d);
+      var d = MasaLock.normCode(code.value).slice(0, codeLen), f = MasaLock.fmtCode(d);
       if (code.value !== f) code.value = f;
     });
     var fails = 0;
@@ -695,7 +699,7 @@
     function submit() {
       if (btn.disabled) return;
       var c = MasaLock.normCode(code.value);
-      if (c.length !== MasaLock.CODE_LEN) { err.textContent = 'הקוד הוא ' + MasaLock.CODE_LEN + ' ספרות.'; return; }
+      if (c.length !== codeLen) { err.textContent = 'הקוד הוא ' + codeLen + ' ספרות.'; return; }
       btn.disabled = true; err.textContent = ''; btn.textContent = 'בודק… (זה לוקח כמה שניות)';
       MasaLock.openTicket(ticket, c).then(function (r) {
         return openWith(r.key, ticket, ticketStr, true);
