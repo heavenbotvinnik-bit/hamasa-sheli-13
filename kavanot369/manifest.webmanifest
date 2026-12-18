@@ -1,0 +1,30 @@
+{
+  "name": "מחברת הכוונות שלי",
+  "short_name": "מחברת הכוונות",
+  "description": "מחברת דיגיטלית: 30 ימים בשיטת 3 / 6 / 9",
+  "lang": "he",
+  "dir": "rtl",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ee",
+  "theme_color": "#203d33",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
+}
